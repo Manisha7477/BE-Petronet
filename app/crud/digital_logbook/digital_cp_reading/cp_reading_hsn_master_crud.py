@@ -1,0 +1,18 @@
+from sqlalchemy import Column, Integer, String, Date, Time, DateTime
+from sqlalchemy.sql import func
+from app.database import Base
+ 
+
+class CPReadingHSNMaster(Base):
+    __tablename__ = "cp_reading_hsn_master"
+
+    cp_hsn_id = Column(Integer, primary_key=True,autoincrement=True)
+
+    station = Column(String(50), nullable=True)
+    station_in_charge = Column(String(100), nullable=True)
+    shift = Column(String(20), nullable=True)
+    start_time = Column(Time, nullable=True)
+    log_date = Column(Date, nullable=True)
+    status = Column(String(20), nullable=True)
+ 
+    created_at = Column(DateTime, server_default=func.now(), nullable=True)
